@@ -36,6 +36,17 @@ test('published baseline distinguishes observed facts from missing evidence', t=
   assert.ok(!tree.includes('artifact'));
 });
 
+test('only newly published reports get a root-only ignore rule', t=>{
+  const {collect,git,root,put}=fixture(t);
+  put('.gitignore','build/');
+  const file=join(root,'.gitignore');
+  assert.equal(collect('src',true).treeIgnoreStatus,'added /tree.md to .gitignore');
+  assert.equal(readFileSync(file,'utf8'),'build/\n/tree.md\n');
+  assert.equal(git('check-ignore','tree.md'),'tree.md');
+  collect('.',true);
+  assert.equal(readFileSync(file,'utf8'),'build/\n/tree.md\n');
+});
+
 test('a preserved report cannot hide a newly added module', t=>{
   const {collect,put,root}=fixture(t);
   assert.equal(collect('.',true).treeFreshness,'current snapshot');

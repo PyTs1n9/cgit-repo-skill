@@ -67,6 +67,8 @@ Immediately after the gate, run `node "<absolute skill directory>/scripts/baseli
 
 The inventory includes present tracked paths (even when ignored) and non-ignored untracked paths, sorted relative to the root; deleted paths and `tree.md` itself are omitted. Status suppresses submodule changes; do not claim to have inspected submodule worktrees. The collector feeds this snapshot directly to the exclusive writer. Report `treeStatus` and `treeFreshness` separately from the current `files`. A preserved tree is historical evidence of unknown freshness, never a substitute for this run's inventory. For subsequent analysis, refresh the collector without `--publish` before using historical documents. Never read through a link, truncate, or use a fallback writer.
 
+Only after creating a new `tree.md`, the collector ensures the untracked report is ignored, appending `/tree.md` to the target worktree's root `.gitignore` if needed. Report `treeIgnoreStatus`, including skipped or failed updates. Do not stage or commit either file during inspection, change tracking, or modify ignore rules for a pre-existing report.
+
 For later, explicitly requested `project_summary.md` and `repo_handover.md` reports, check the destination type first. Do not read or write through symlinks. For an existing regular file, inspect its contents and Git status, preserve unrelated user edits, and ask before making a conflicting update. A blocked write is not a completed report.
 
 ## Workflow

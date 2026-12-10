@@ -120,6 +120,8 @@ npx skills@latest add PyTs1n9/cgit-repo-skill
 
 首次运行只做本地静态采集，不执行目标仓库的测试、构建或安装脚本：不在 Git 工作树中就停止；已有 `tree.md` 会保留并注明时效未知，当前文件清单仍会重新采集。需要进一步接手时，再要求“执行 Step2，生成 `project_summary.md`”；完成架构分析后，可要求生成 `repo_handover.md`。
 
+首次新建 `tree.md` 后，若它尚未被 Git 跟踪或忽略，Skill 会在目标仓库根目录的 `.gitignore` 中追加 `/tree.md`，不会暂存或提交任何文件。该规则只匹配根目录的报告；`.gitignore` 是可共享的工作区文件，不是 `.git/info/exclude`。
+
 示例基线（来自自动化验收仓库，节选）：
 
 ```text

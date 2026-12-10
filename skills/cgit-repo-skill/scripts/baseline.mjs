@@ -1,6 +1,7 @@
 // Trusted local Git plumbing only. Call with the absolute path returned by repo-root.sh.
 import {spawnSync} from 'node:child_process';
-import {isAbsolute} from 'node:path';
+import {isAbsolute, join} from 'node:path';
+import {closeSync, constants, fstatSync, lstatSync, openSync, readSync, writeSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {inspectScripts} from './inspect-scripts.mjs';
 
@@ -30,11 +31,34 @@ const untracked = paths(['--others','--exclude-standard']);
 const files = [...new Set([...tracked,...untracked])].filter(p => p !== 'tree.md').sort();
 const report = {branch,head,defaultBranchHint:git(['symbolic-ref','-q','--short','refs/remotes/origin/HEAD'],[1]).trim() || null,
   status, files, ...(filters.length ? {statusNote:'External filters disabled; normalized content comparisons may differ.'} : {}), ...inspectScripts(root)};
+function ignoreCreatedTree() {
+  if (paths(['--cached','--','tree.md']).length) return 'skipped: tracked tree.md';
+  if (git(['check-ignore','--','tree.md'], [1]).trim()) return 'already ignored';
+  const file = join(root,'.gitignore');
+  const stat = lstatSync(file,{throwIfNoEntry:false});
+  if (!stat && deleted.has('.gitignore')) return 'skipped: locally deleted .gitignore';
+  if (stat && (!stat.isFile() || stat.nlink !== 1)) return 'skipped: unsafe .gitignore';
+  // Never truncate, overwrite a concurrent creation, or append through a link.
+  const fd = openSync(file, stat ? constants.O_RDWR | constants.O_APPEND | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0) : 'ax+');
+  try {
+    const current = fstatSync(fd);
+    if (!current.isFile() || current.nlink !== 1 || (stat && (current.dev !== stat.dev || current.ino !== stat.ino))) return 'skipped: .gitignore changed';
+    const tail = Buffer.alloc(Math.min(current.size,2));
+    if (tail.length) readSync(fd,tail,0,tail.length,current.size-tail.length);
+    const eol = tail.toString() === '\r\n' ? '\r\n' : '\n';
+    writeSync(fd,(tail.length && tail.at(-1) !== 10 ? eol : '') + '/tree.md' + eol);
+    return 'added /tree.md to .gitignore';
+  } finally { closeSync(fd); }
+}
 if (mode) {
   const tree = '# Repository paths\n\nTracked and non-ignored untracked files; excludes deleted entries and tree.md. Submodules are not traversed.\n\n' + files.map(p=>'    '+JSON.stringify(p)).join('\n')+'\n';
   const result = spawnSync(process.execPath,[fileURLToPath(new URL('./create-tree.mjs',import.meta.url)),root],{input:tree,encoding:'utf8'});
   if (result.error || result.status !== 0) throw new Error('Failed to publish tree.md; no fallback writer');
   report.treeStatus = result.stdout.trim();
+  if (report.treeStatus === 'created: tree.md') {
+    try { report.treeIgnoreStatus = ignoreCreatedTree(); }
+    catch (e) { report.treeIgnoreStatus = `not updated: ${e.code || e.message}`; }
+  }
   report.treeFreshness = report.treeStatus === 'created: tree.md' ? 'current snapshot' : 'existing entry; freshness unknown';
 }
 console.log(JSON.stringify(report,null,2));

@@ -1,5 +1,6 @@
 ---
 name: check-git-repo
+license: MIT
 description: Inspect and take over an existing Git repository safely. Use when onboarding to an unfamiliar codebase, collecting repository baselines, summarizing project structure, analyzing architecture, preparing handover documentation, or making later changes under repository-safety constraints.
 ---
 
@@ -19,7 +20,7 @@ Use this skill to inspect an existing repository before making changes, establis
 
 ## Entry gate
 
-This skill is intended to be triggered through `/cgit`.
+Invoke `check-git-repo` through the host's skill selector or by explicitly requesting this SKILL.md. Pi also provides the `/cgit` shortcut. All entry points use the same gate; if the host cannot execute the check, stop and report the missing capability.
 
 Before reading the target repository or either workflow template, run the bundled read-only gate **once from the user's current working directory**:
 
@@ -46,8 +47,8 @@ The detailed repository onboarding workflow is available in two language variant
 
 After the entry gate succeeds:
 
-1. For `/cgit`, accept one optional language argument: `zh` or `en`. If absent, use the user's conversation language (ignore the command template's own language); default to Chinese if unclear. For any other argument, print `Usage: /cgit [zh|en]` and stop. Read only the selected template, resolving its path relative to this SKILL.md, never relative to the target repository.
-2. `/cgit`, `/cgit zh`, and `/cgit en` run **Step1 only**. Collect the baseline, report the status of `tree.md`, then stop. Do not create `project_summary.md` or `repo_handover.md` on these invocations. The remaining steps are for subsequent user requests.
+1. Honor the requested language (`zh` or `en`). If absent, use the user's conversation language (ignore the command template's own language); default to Chinese if unclear. For the Pi shortcut, reject other arguments with `Usage: /cgit [zh|en]`. Read only the selected template, resolving its path relative to this SKILL.md, never relative to the target repository.
+2. On initial invocation (including `/cgit [zh|en]`), run **Step1 only**. Collect the baseline, report the status of `tree.md`, then stop. Do not create `project_summary.md` or `repo_handover.md` on these invocations. The remaining steps are for subsequent user requests.
 3. Run **Step2** to generate `project_summary.md` on a subsequent request for a summary.
 4. Use the appropriate **Step3** path based on repository size:
    - small repository: overall project understanding;

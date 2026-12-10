@@ -110,6 +110,15 @@ npx skills@latest add PyTs1n9/cgit-repo-skill
 
 首次运行只做本地静态采集，不执行目标仓库的测试、构建或安装脚本：不在 Git 工作树中就停止；已有 `tree.md` 会保留。需要进一步接手时，再要求“执行 Step2，生成 `project_summary.md`”；完成架构分析后，可要求生成 `repo_handover.md`。
 
+示例基线（来自自动化验收仓库，节选）：
+
+```text
+当前分支：main；默认分支：未知（没有本地 origin/HEAD 线索）
+工作区：src/main.js 有未暂存修改；notes.md 未跟踪
+测试：package.json#scripts.test 已声明，未执行
+目录清单：包含 notes.md；不包含被 Git 忽略的 build/artifact
+```
+
 ## 为什么做这个 Skill（Why These Skills Exist）
 
 - **找到测试命令，不等于测试通过。** 仓库的 CI 可能定义了测试，但本地缺少依赖。报告会分别记录命令来源、是否执行，以及未执行的原因。

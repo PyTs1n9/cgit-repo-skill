@@ -110,6 +110,15 @@ After installing, open a new session **in the repository you want to inspect**, 
 
 The first run inspects local evidence only; it never runs the project's test, build or setup scripts. It stops outside a Git worktree and preserves any existing `tree.md`. To go further, ask for “Step2: generate `project_summary.md`.” After the architecture review, you can request a `repo_handover.md` handover report.
 
+Example baseline (excerpt from the automated test repository):
+
+```text
+Branch: main; default branch: unknown (no local origin/HEAD hint)
+Worktree: src/main.js has unstaged changes; notes.md is untracked
+Tests: package.json#scripts.test declared, not run
+Inventory: includes notes.md; excludes Git-ignored build/artifact
+```
+
 ## Why These Skills Exist
 
 - **Finding a test command isn't the same as passing a test.** CI may define a test suite whose dependencies aren't installed locally. The report records where the command came from, whether it ran, and what blocked it if it didn't.

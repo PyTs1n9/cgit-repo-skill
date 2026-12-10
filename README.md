@@ -124,6 +124,17 @@ npx skills@latest add PyTs1n9/cgit-repo-skill
 - **找到测试命令，不等于测试通过。** 仓库的 CI 可能定义了测试，但本地缺少依赖。报告会分别记录命令来源、是否执行，以及未执行的原因。
 - **接手仓库，不等于接管工作区。** 从 `src/` 启动时，报告仍归到当前仓库根目录；智能体不会为了得到一个“干净基线”而清理未提交的改动。
 
+### 兼容性验收
+
+| 宿主 | 已验证的范围 |
+| --- | --- |
+| Pi | 本次隔离会话发现 `/cgit` 和原生 Skill 命令。 |
+| Claude Code / Codex | 此前已验证本地插件安装；本次校验 Claude 插件和市场清单。 |
+| DeepSeek Harness | 已验证共享 Skill 安装目录；未实测 DSH 会话。 |
+| Copilot / Gemini CLI | 提供安装指引，未实测宿主加载。 |
+
+维护者发布前运行 `bash tests/release.sh`：检查 Git 入口、报告内容与写入保护、Pi 命令、插件清单，以及实际打包的中英文入口、后续参考和脚本。Step1 仅读取对应语言的入口；Step2～5 的资料按需加载。这些检查不调用模型，也不代表各宿主已完成端到端分析。
+
 ## 参考
 
 - [Agent Skills 规范](https://agentskills.io/specification)：Skill 的目录结构与 `SKILL.md` 格式。

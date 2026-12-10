@@ -124,6 +124,17 @@ Inventory: includes notes.md; excludes Git-ignored build/artifact
 - **Finding a test command isn't the same as passing a test.** CI may define a test suite whose dependencies aren't installed locally. The report records where the command came from, whether it ran, and what blocked it if it didn't.
 - **Taking over a project shouldn't mean taking over someone's working tree.** Start in `src/` and the report still belongs at the repository root. The agent won't discard uncommitted changes to manufacture a clean baseline.
 
+### Compatibility checks
+
+| Host | Verified scope |
+| --- | --- |
+| Pi | The isolated session discovers `/cgit` and the native skill command. |
+| Claude Code / Codex | Local plugin installation previously tested; the release check validates Claude's plugin and marketplace manifests. |
+| DeepSeek Harness | Shared skill installation path tested; DSH session not tested. |
+| Copilot / Gemini CLI | Install instructions provided; host loading not tested. |
+
+Before release, run `bash tests/release.sh` for the Git gate, report evidence and write protection, Pi discovery, manifest validation, and the actual packed bilingual entry points, references and scripts. Step1 loads only the matching language entry; later stages load their references on request. These checks do not invoke a model or test full analysis in every host.
+
 ## Reference
 
 - [Agent Skills specification](https://agentskills.io/specification): directory layout and `SKILL.md` format.

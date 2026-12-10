@@ -13,5 +13,5 @@ printf '%s\n' '{"id":"discovery","type":"get_commands"}' |
     const response = events.find(e => e.id === "discovery");
     assert.ok(response?.success, "missing get_commands result");
     const resources = response.data.commands.filter(c => ["prompt","skill"].includes(c.source));
-    assert.deepEqual(resources.map(c => `${c.source}:${c.name}`).sort(), ["prompt:cgit","skill:skill:check-git-repo"]);
+    assert.deepEqual(resources.map(c => `${c.source}:${c.name}`).sort(), ["prompt:cgit","skill:skill:cgit-repo-skill"]);
     console.log("PASS: isolated Pi command discovery");'

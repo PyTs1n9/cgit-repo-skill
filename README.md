@@ -1,10 +1,10 @@
-# check-git-repo
+# cgit-repo-skill
 
 **中文** · [English](README.en.md)
 
 ## 简介
 
-接手一个陌生仓库时，先弄清三件事：代码在哪、工作区里有没有别人的改动、哪些构建和测试命令有依据。`check-git-repo` 让编码智能体从当前 Git 工作树采集这些信息，并在仓库根目录生成 `tree.md`。报告区分已验证的事实、根据配置做出的推断和仍待确认的事项。
+接手一个陌生仓库时，先弄清三件事：代码在哪、工作区里有没有别人的改动、哪些构建和测试命令有依据。`cgit-repo-skill` 让编码智能体从当前 Git 工作树采集这些信息，并在仓库根目录生成 `tree.md`。报告区分已验证的事实、根据配置做出的推断和仍待确认的事项。
 
 ## 安装
 
@@ -12,11 +12,11 @@
 
 | 智能体 | 如何安装 |
 | --- | --- |
-| Claude Code | 在目标项目根目录运行 `git clone https://github.com/PyTs1n9/cgit-repo-skill.git .claude/skills/check-git-repo`，再打开 Claude Code。 |
-| Codex | 在目标项目根目录运行 `git clone https://github.com/PyTs1n9/cgit-repo-skill.git .agents/skills/check-git-repo`，再打开 Codex。 |
+| Claude Code | 在目标项目根目录运行 `git clone https://github.com/PyTs1n9/cgit-repo-skill.git .claude/skills/cgit-repo-skill`，再打开 Claude Code。 |
+| Codex | 在目标项目根目录运行 `git clone https://github.com/PyTs1n9/cgit-repo-skill.git .agents/skills/cgit-repo-skill`，再打开 Codex。 |
 | Pi | 在存放工具的目录运行 `git clone https://github.com/PyTs1n9/cgit-repo-skill.git`，然后执行 `pi install ./cgit-repo-skill`。已有会话输入 `/reload`。 |
 | DeepSeek harness | 如果通过 Claude Code 使用 DeepSeek，按 Claude Code 一行安装。如果使用其他 DeepSeek 客户端且它没有 Skill 安装器，按下一行手动加载；模型名称不决定安装目录。 |
-| 其他智能体 | 在智能体可读的位置运行 `git clone https://github.com/PyTs1n9/cgit-repo-skill.git check-git-repo`。保留整个目录，记下 `SKILL.md` 的位置。智能体需要有本地文件和终端权限。 |
+| 其他智能体 | 在智能体可读的位置运行 `git clone https://github.com/PyTs1n9/cgit-repo-skill.git`。保留整个目录，记下 `SKILL.md` 的位置。智能体需要有本地文件和终端权限。 |
 
 ## 运行
 
@@ -24,8 +24,8 @@
 
 | 智能体 | 在会话中输入 |
 | --- | --- |
-| Claude Code（含使用 DeepSeek 模型时） | `/check-git-repo` |
-| Codex | `$check-git-repo` |
+| Claude Code（含使用 DeepSeek 模型时） | `/cgit-repo-skill` |
+| Codex | `$cgit-repo-skill` |
 | Pi | `/cgit`，或用 `/cgit zh`、`/cgit en` 指定报告语言 |
 | 手动加载的 DeepSeek harness 或其他智能体 | `读取 <安装目录>/SKILL.md，以当前工作目录为目标执行 Step1，用中文输出。` 请替换安装目录。 |
 

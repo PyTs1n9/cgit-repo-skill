@@ -1,10 +1,10 @@
 ---
-name: check-git-repo
+name: cgit-repo-skill
 license: MIT
 description: Inspect and take over an existing Git repository safely. Use when onboarding to an unfamiliar codebase, collecting repository baselines, summarizing project structure, analyzing architecture, preparing handover documentation, or making later changes under repository-safety constraints.
 ---
 
-# Check Git Repo
+# cgit-repo-skill
 
 Use this skill to inspect an existing repository before making changes, establish a verified project baseline, and maintain safe development practices during later work.
 
@@ -20,7 +20,7 @@ Use this skill to inspect an existing repository before making changes, establis
 
 ## Entry gate
 
-Invoke `check-git-repo` through the host's skill selector or by explicitly requesting this SKILL.md. Pi also provides the `/cgit` shortcut. All entry points use the same gate; if the host cannot execute the check, stop and report the missing capability.
+Invoke `cgit-repo-skill` through the host's skill selector or by explicitly requesting this SKILL.md. Pi also provides the `/cgit` shortcut. All entry points use the same gate; if the host cannot execute the check, stop and report the missing capability.
 
 Before reading the target repository or either workflow template, run the bundled read-only gate **once from the user's current working directory**:
 

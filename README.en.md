@@ -1,10 +1,10 @@
-# check-git-repo
+# cgit-repo-skill
 
 [中文](README.md) · **English**
 
 ## Introduction
 
-Before changing an unfamiliar repository, find out where the code lives, which edits are already in the working tree, and which build and test commands the project actually uses. `check-git-repo` asks your coding agent to collect that baseline and create `tree.md` at the repository root. Its report separates verified facts from configuration-based inferences and open questions.
+Before changing an unfamiliar repository, find out where the code lives, which edits are already in the working tree, and which build and test commands the project actually uses. `cgit-repo-skill` asks your coding agent to collect that baseline and create `tree.md` at the repository root. Its report separates verified facts from configuration-based inferences and open questions.
 
 ## Installation
 
@@ -12,11 +12,11 @@ You'll need Git, Bash (Git Bash on Windows), and Node.js. **Pick one** installat
 
 | Agent | Install |
 | --- | --- |
-| Claude Code | From the target project root, run `git clone https://github.com/PyTs1n9/cgit-repo-skill.git .claude/skills/check-git-repo`, then open Claude Code. |
-| Codex | From the target project root, run `git clone https://github.com/PyTs1n9/cgit-repo-skill.git .agents/skills/check-git-repo`, then open Codex. |
+| Claude Code | From the target project root, run `git clone https://github.com/PyTs1n9/cgit-repo-skill.git .claude/skills/cgit-repo-skill`, then open Claude Code. |
+| Codex | From the target project root, run `git clone https://github.com/PyTs1n9/cgit-repo-skill.git .agents/skills/cgit-repo-skill`, then open Codex. |
 | Pi | From the directory where you keep your tools, run `git clone https://github.com/PyTs1n9/cgit-repo-skill.git`, then `pi install ./cgit-repo-skill`. In an existing session, enter `/reload`. |
 | DeepSeek harness | If you use DeepSeek through Claude Code, use the Claude Code instructions. For a different DeepSeek client without a skill installer, use the manual method below. The client, not the model, determines the install path. |
-| Any other agent | Run `git clone https://github.com/PyTs1n9/cgit-repo-skill.git check-git-repo` somewhere the agent can read. Keep the whole directory and note the location of `SKILL.md`. The agent needs local file and terminal access. |
+| Any other agent | Run `git clone https://github.com/PyTs1n9/cgit-repo-skill.git` somewhere the agent can read. Keep the whole directory and note the location of `SKILL.md`. The agent needs local file and terminal access. |
 
 ## Run
 
@@ -24,8 +24,8 @@ Open a session **in the repository you want to inspect**, at the root or in a su
 
 | Agent | Enter in the session |
 | --- | --- |
-| Claude Code (including with a DeepSeek model) | `/check-git-repo` |
-| Codex | `$check-git-repo` |
+| Claude Code (including with a DeepSeek model) | `/cgit-repo-skill` |
+| Codex | `$cgit-repo-skill` |
 | Pi | `/cgit`, or `/cgit zh` or `/cgit en` to select the report language |
 | Manually loaded DeepSeek harness or other agent | `Read <install-dir>/SKILL.md and run Step1 against the current working directory. Report in English.` Replace the install directory with yours. |
 

@@ -35,5 +35,6 @@ if (mode) {
   const result = spawnSync(process.execPath,[fileURLToPath(new URL('./create-tree.mjs',import.meta.url)),root],{input:tree,encoding:'utf8'});
   if (result.error || result.status !== 0) throw new Error('Failed to publish tree.md; no fallback writer');
   report.treeStatus = result.stdout.trim();
+  report.treeFreshness = report.treeStatus === 'created: tree.md' ? 'current snapshot' : 'existing entry; freshness unknown';
 }
 console.log(JSON.stringify(report,null,2));

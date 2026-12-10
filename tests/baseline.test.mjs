@@ -35,3 +35,14 @@ test('published baseline distinguishes observed facts from missing evidence', t=
   for(const p of r.files) assert.ok(tree.includes(JSON.stringify(p)));
   assert.ok(!tree.includes('artifact'));
 });
+
+test('a preserved report cannot hide a newly added module', t=>{
+  const {collect,put,root}=fixture(t);
+  assert.equal(collect('.',true).treeFreshness,'current snapshot');
+  const file=join(root,'tree.md'), original=readFileSync(file);
+  put('src/new.js','// new module');
+  const second=collect('src',true);
+  assert.ok(second.files.includes('src/new.js'));
+  assert.equal(second.treeFreshness,'existing entry; freshness unknown');
+  assert.deepEqual(readFileSync(file),original);
+});

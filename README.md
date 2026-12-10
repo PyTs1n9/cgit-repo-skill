@@ -108,7 +108,7 @@ npx skills@latest add PyTs1n9/cgit-repo-skill
 | Pi | `/cgit`，或用 `/cgit zh`、`/cgit en` 指定报告语言 |
 | 其他支持 Skill 的宿主 | 使用宿主的 Skill 选择器选择 `cgit-repo-skill`。 |
 
-首次运行只做本地静态采集，不执行目标仓库的测试、构建或安装脚本：不在 Git 工作树中就停止；已有 `tree.md` 会保留。需要进一步接手时，再要求“执行 Step2，生成 `project_summary.md`”；完成架构分析后，可要求生成 `repo_handover.md`。
+首次运行只做本地静态采集，不执行目标仓库的测试、构建或安装脚本：不在 Git 工作树中就停止；已有 `tree.md` 会保留并注明时效未知，当前文件清单仍会重新采集。需要进一步接手时，再要求“执行 Step2，生成 `project_summary.md`”；完成架构分析后，可要求生成 `repo_handover.md`。
 
 示例基线（来自自动化验收仓库，节选）：
 

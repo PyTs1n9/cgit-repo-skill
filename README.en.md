@@ -108,7 +108,7 @@ After installing, open a new session **in the repository you want to inspect**, 
 | Pi | `/cgit`, or `/cgit zh` or `/cgit en` to select the report language |
 | Other skill-aware hosts | Select `cgit-repo-skill` in the host's skill picker. |
 
-The first run inspects local evidence only; it never runs the project's test, build or setup scripts. It stops outside a Git worktree and preserves any existing `tree.md`. To go further, ask for “Step2: generate `project_summary.md`.” After the architecture review, you can request a `repo_handover.md` handover report.
+The first run inspects local evidence only; it never runs the project's test, build or setup scripts. It stops outside a Git worktree and preserves any existing `tree.md` as a historical file of unknown freshness. The current path inventory is always collected again. To go further, ask for “Step2: generate `project_summary.md`.” After the architecture review, you can request a `repo_handover.md` handover report.
 
 Example baseline (excerpt from the automated test repository):
 

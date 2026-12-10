@@ -73,17 +73,17 @@ For later, explicitly requested `project_summary.md` and `repo_handover.md` repo
 
 ## Workflow
 
-Stage files are relative to this SKILL.md, not to the target project. On initial invocation read only `prompts/check-git-repo-zh.md` or `prompts/check-git-repo-en.md` for Step1. **Do not load references at startup.** Only on a subsequent request for Step2–5 or development work, consult the matching section of `references/follow-up-zh.md` or `references/follow-up-en.md`.
+Load the selected Step1 template first. Stage files are relative to this SKILL.md. Load the matching section of `references/follow-up-zh.md` or `references/follow-up-en.md` only when entering each later stage.
 
 After the entry gate succeeds:
 
 1. Honor the requested language (`zh` or `en`). If absent, use the user's conversation language (ignore the command template's own language); default to Chinese if unclear. For the Pi shortcut, reject other arguments with `Usage: /cgit [zh|en]`. Read only the selected template, resolving its path relative to this SKILL.md, never relative to the target repository.
-2. On initial invocation (including `/cgit [zh|en]`), run **Step1 only**. Collect the baseline, report the status of `tree.md`, then stop. Do not create `project_summary.md` or `repo_handover.md` on these invocations. The remaining steps are for subsequent user requests.
-3. Run **Step2** to generate `project_summary.md` on a subsequent request for a summary.
+2. By default, a bare invocation (including `/cgit [zh|en]`) requests the full static onboarding sequence, Steps 1–4 in the same turn. Stage completion messages in templates are milestones, not prompts to wait. If the user requests a narrower scope (e.g. “only Step1”), stop at that boundary. Never continue past a failed gate, an unsafe operation or a conflicting report update without resolving it.
+3. After collecting Step1, run **Step2** to generate `project_summary.md`.
 4. Use the appropriate **Step3** path based on repository size:
    - small repository: overall project understanding;
-   - large repository: macro architecture first, then targeted module analysis.
-5. Use **Step4** to generate `repo_handover.md` after enough evidence has been collected.
+   - large repository: cover the macro architecture; defer targeted module analysis until a task or module is named. Record unreviewed areas rather than pausing to select one.
+5. Run **Step4** to generate `repo_handover.md` from available evidence, labeling unknowns. End with report paths, what was verified, and a concrete next request the user can copy. If interrupted, state the last completed stage and how to resume.
 6. Apply **Step5** as long-term safety and change constraints for subsequent development work.
 
 Do not automatically run every step if the user's request only requires one stage.

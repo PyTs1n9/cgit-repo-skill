@@ -108,7 +108,7 @@ After installing, open a new session **in the repository you want to inspect**, 
 | Pi | `/cgit`, or `/cgit zh` or `/cgit en` to select the report language |
 | Other skill-aware hosts | Select `cgit-repo-skill` in the host's skill picker. |
 
-The first run inspects local evidence only; it never runs the project's test, build or setup scripts. It stops outside a Git worktree and preserves any existing `tree.md` as a historical file of unknown freshness. The current path inventory is always collected again. To go further, ask for “Step2: generate `project_summary.md`.” After the architecture review, you can request a `repo_handover.md` handover report.
+The first run inspects local evidence only; it never runs the project's test, build or setup scripts. It stops outside a Git worktree and preserves any existing `tree.md` as a historical file of unknown freshness. The current path inventory is always collected again.
 
 Example baseline (excerpt from the automated test repository):
 
@@ -118,6 +118,22 @@ Worktree: src/main.js has unstaged changes; notes.md is untracked
 Tests: package.json#scripts.test declared, not run
 Inventory: includes notes.md; excludes Git-ignored build/artifact
 ```
+
+### Full onboarding in one request (default)
+
+Invoke `$cgit-repo-skill` in Codex from the target repository. The skill proceeds from **Step1** (Git baseline and `tree.md`) to **Step2** (`project_summary.md`), **Step3** (architecture and data flow; a macro review for large repositories), and **Step4** (`repo_handover.md`) without waiting for “continue” between stages. A failed gate or a conflicting report update still stops the workflow. Read the handover, then provide a concrete development task. **Step5** governs later development; it does not authorize running project commands, changing business code or pushing commits.
+
+For a quick check, ask for “Step1 only.” If Step2 is already complete, ask: “Resume at Step3, then run Step4 and generate the handover. Do not run the project.”
+
+### Manual workflow: how to request Step2
+
+When you see “Step1 preprocessing complete,” send the following message in the **same Codex or other agent conversation**. It's a chat request, not a terminal command; you don't need to invoke the skill again.
+
+```text
+Run Step2: use the current repository files to generate project_summary.md in the repository root. Describe the project's purpose, main entry points, module responsibilities, and declared start and test commands. Mark anything not verified.
+```
+
+Open `project_summary.md` in the repository root. Where `tree.md` lists files, the summary helps you decide what to read first. If you already have a specific development task, you can skip Step2 and describe it directly.
 
 ## Why These Skills Exist
 

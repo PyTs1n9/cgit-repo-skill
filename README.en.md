@@ -10,7 +10,9 @@ Before changing an unfamiliar repository, find out where the code lives, which e
 
 Send this to your agent:
 
-> Please install the `cgit-repo-skill` skill from https://github.com/PyTs1n9/cgit-repo-skill for me.
+```text
+Please install the cgit-repo-skill skill from https://github.com/PyTs1n9/cgit-repo-skill for me.
+```
 
 ### Manual installation by agent
 

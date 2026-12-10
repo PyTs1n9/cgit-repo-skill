@@ -31,9 +31,11 @@ Substitute the installed directory containing this SKILL.md; do not change direc
 
 On failure, stop before Step1 without reading templates, scanning for another project or writing any file. If Git reports no repository/worktree, ask the user to enter a Git worktree and retry. For missing Git, permission errors, or other failures, say that the root could not be verified and report the reason rather than claiming this is not a repository.
 
-## Step1 report writer
+## Report policy
 
 To publish Step1's reviewed directory listing, pass its complete literal UTF-8 text on stdin to `node "<absolute skill directory>/scripts/create-tree.mjs" "<verified root>"`. Use the absolute root from the gate, not the current subdirectory. Do not evaluate listing text as shell code. The helper exclusively creates `tree.md` or reports that an existing entry was preserved. Never open an existing tree.md to follow a link, delete it, truncate it, or use another writer as a fallback. Report the helper's actual result (including errors).
+
+For later, explicitly requested `project_summary.md` and `repo_handover.md` reports, check the destination type first. Do not read or write through symlinks. For an existing regular file, inspect its contents and Git status, preserve unrelated user edits, and ask before making a conflicting update. A blocked write is not a completed report.
 
 ## Workflow
 
@@ -46,7 +48,7 @@ After the entry gate succeeds:
 
 1. For `/cgit`, accept one optional language argument: `zh` or `en`. If absent, use the user's conversation language (ignore the command template's own language); default to Chinese if unclear. For any other argument, print `Usage: /cgit [zh|en]` and stop. Read only the selected template, resolving its path relative to this SKILL.md, never relative to the target repository.
 2. `/cgit`, `/cgit zh`, and `/cgit en` run **Step1 only**. Collect the baseline, report the status of `tree.md`, then stop. Do not create `project_summary.md` or `repo_handover.md` on these invocations. The remaining steps are for subsequent user requests.
-3. Continue to **Step2** to generate `project_summary.md` when requested or when the onboarding workflow requires it.
+3. Run **Step2** to generate `project_summary.md` on a subsequent request for a summary.
 4. Use the appropriate **Step3** path based on repository size:
    - small repository: overall project understanding;
    - large repository: macro architecture first, then targeted module analysis.
@@ -55,13 +57,9 @@ After the entry gate succeeds:
 
 Do not automatically run every step if the user's request only requires one stage.
 
-## Supporting directories
+## Bundled scripts
 
-- `references/`: supporting guidance, checklists, conventions, or reusable reference material.
-- `scripts/`: optional helper scripts for deterministic repository inspection tasks.
-- `assets/`: templates or static assets used by this skill.
-
-Keep scripts conservative and read-only by default. Any script that can modify repository state must document that behavior explicitly.
+`repo-root.sh` is read-only. `create-tree.mjs` is the only Step1 report writer; both live in `scripts/` beside this SKILL.md.
 
 ## Expected behavior
 

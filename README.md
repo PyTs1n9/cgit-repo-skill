@@ -22,6 +22,6 @@ pi install ./cgit-repo-skill
 
 ## 维护与验收
 
-`prompts/cgit.md` 是唯一注册的提示词命令，负责转交请求。`SKILL.md` 定义入口、语言和阶段规则；`scripts/repo-root.sh` 执行只读 Git 检查。`prompts/check-git-repo-{zh,en}.md` 是按需读取的流程文档，不注册为命令。修改阶段要求时同步更新两份模板。
+`prompts/cgit.md` 是唯一注册的提示词命令，负责转交请求。`SKILL.md` 定义入口、语言和阶段规则；`scripts/repo-root.sh` 执行只读 Git 检查。`prompts/check-git-repo-{zh,en}.md` 只维护各阶段的检查清单与输出格式，不注册为命令。入口、语言、阶段选择和报告写入策略只改 `SKILL.md`；检查清单变更则同步更新两种语言。
 
 运行 `bash tests/acceptance.sh` 验证入口、报告落点及已有文件/符号链接保护（Windows 测试需要能创建原生符号链接）。运行 `bash tests/pi-discovery.sh` 在隔离配置下检查 Pi 实际加载的命令。两项测试均不调用模型，不代表完整 Step1 分析已经执行。报告通过同文件系统硬链接发布；不支持硬链接时会报错，不降级为覆盖写入。

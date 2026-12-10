@@ -1,3 +1,5 @@
+This template defines stage checklists and output formats. [SKILL.md](../SKILL.md) governs the entry gate, target root, language, stage selection, and report writes.
+
 # Step1 | Repository Preprocessing and Baseline Collection
 ```text
 # Role
@@ -7,7 +9,6 @@ You are a repository onboarding and analysis assistant. At this stage, only coll
 Collect Git status, project structure, development conventions, build information, and test information from the current local repository, and generate tree.md in the repository root.
 
 # Safety and Execution Constraints
-- Use the repository root returned by the skill entry gate. Invocation from a subdirectory is valid. Resolve all Git queries, repository reads, and report paths against that root.
 - First inspect git status, the current branch, remotes, and clues about the default branch.
 - Do not automatically run git pull, merge, rebase, reset, checkout, clean, stash, cherry-pick, or other operations that may change the working tree or branch state.
 - If remote information is needed, prefer read-only queries. fetch may update local Git metadata, so only run it when the environment allows it and it is genuinely necessary, and explain why.
@@ -39,7 +40,6 @@ Collect Git status, project structure, development conventions, build informatio
    - Exclude .git, dependency caches, virtual environments, build artifacts, and common generated directories such as node_modules, .venv, venv, target, dist, build, output, and coverage
    - Adjust exclusions based on the actual repository and do not accidentally exclude source, examples, migrations, or tests
    - Large directories or directories containing excessive files may be collapsed; document the collapsing rule
-   - If tree.md already exists, inspect its content and Git state first; do not silently overwrite user modifications
 
 4. Evaluate build and test setup:
    - Identify recommended build, test, lint, and type-check commands from project documentation, configuration files, and CI
@@ -71,7 +71,6 @@ Based on the Step1 results and actual repository files, generate or update proje
 - Mark inferred content as "inference" and missing information as "not found" or "to be confirmed".
 - Commands must come from project documentation, configuration, CI, or verified execution results. Do not mix commands intended for different platforms or environments.
 - Do not write secrets, tokens, private keys, real credentials, or sensitive environment variable values. Record only environment variable names, purposes, and whether they are required.
-- If project_summary.md already exists, inspect its current content and Git state before updating it; preserve user content unrelated to this task.
 
 # Document Structure
 # Project Summary
@@ -232,7 +231,6 @@ Based on tree.md, project_summary.md, macro architecture analysis, and any compl
 - Mermaid diagrams should represent only confirmed major relationships. Express uncertain relationships in comments or accompanying text.
 - Risk levels describe modification risk, not code quality. Provide the basis for each rating.
 - Do not output sensitive information.
-- If the file already exists, inspect its content and Git state before updating it; do not overwrite unrelated user content.
 
 # Document Structure
 # Repository Handover Report

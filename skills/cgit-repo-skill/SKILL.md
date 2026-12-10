@@ -40,10 +40,7 @@ For later, explicitly requested `project_summary.md` and `repo_handover.md` repo
 
 ## Workflow
 
-The detailed repository onboarding workflow is available in two language variants in this skill directory:
-
-- `prompts/check-git-repo-zh.md`: Chinese prompt template
-- `prompts/check-git-repo-en.md`: English prompt template
+Stage files are relative to this SKILL.md, not to the target project. On initial invocation read only `prompts/check-git-repo-zh.md` or `prompts/check-git-repo-en.md` for Step1. **Do not load references at startup.** Only on a subsequent request for Step2–5 or development work, consult the matching section of `references/follow-up-zh.md` or `references/follow-up-en.md`.
 
 After the entry gate succeeds:
 

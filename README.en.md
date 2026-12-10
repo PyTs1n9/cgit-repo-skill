@@ -8,26 +8,28 @@ Before changing an unfamiliar repository, find out where the code lives, which e
 
 ## Installation
 
-You'll need Git, Bash (Git Bash on Windows), and Node.js. **Pick one** installation method for your agent. The examples use [GitHub](https://github.com/PyTs1n9/cgit-repo-skill); you can also clone from the [Gitee mirror](https://gitee.com/PyTs1N9/cgit-repo-skill).
+You'll need Git, Bash (Git Bash on Windows), and Node.js. Pick one command for your agent. The installer handles the download and the skill directory.
 
-| Agent | Install |
+| Agent | Install command |
 | --- | --- |
-| Claude Code | From the target project root, run `git clone https://github.com/PyTs1n9/cgit-repo-skill.git .claude/skills/cgit-repo-skill`, then open Claude Code. |
-| Codex | From the target project root, run `git clone https://github.com/PyTs1n9/cgit-repo-skill.git .agents/skills/cgit-repo-skill`, then open Codex. |
-| Pi | From the directory where you keep your tools, run `git clone https://github.com/PyTs1n9/cgit-repo-skill.git`, then `pi install ./cgit-repo-skill`. In an existing session, enter `/reload`. |
-| DeepSeek harness | If you use DeepSeek through Claude Code, use the Claude Code instructions. For a different DeepSeek client without a skill installer, use the manual method below. The client, not the model, determines the install path. |
-| Any other agent | Run `git clone https://github.com/PyTs1n9/cgit-repo-skill.git` somewhere the agent can read. Keep the whole directory and note the location of `SKILL.md`. The agent needs local file and terminal access. |
+| Claude Code | `npx --yes skills@latest add PyTs1n9/cgit-repo-skill -a claude-code --copy -y` |
+| Codex | `npx --yes skills@latest add PyTs1n9/cgit-repo-skill -a codex --copy -y` |
+| Pi | `pi install git:github.com/PyTs1n9/cgit-repo-skill` |
+| DeepSeek harness | For DeepSeek through Claude Code, use the Claude Code command. Otherwise select the client you actually use. |
+| Any other agent | `npx skills@latest add PyTs1n9/cgit-repo-skill` and select a supported host when prompted. |
+
+Run the `npx` commands from your target project root for a project-local install, or add `-g` for a user-wide install. The Pi command installs at user scope and also registers `/cgit`. Reopen the agent session after installing, or enter `/reload` in Pi.
 
 ## Run
 
-Open a session **in the repository you want to inspect**, at the root or in a subdirectory. Don't launch from the downloaded skill directory unless you intend to inspect the skill itself.
+Open a session **in the repository you want to inspect**, at the root or in a subdirectory.
 
 | Agent | Enter in the session |
 | --- | --- |
 | Claude Code (including with a DeepSeek model) | `/cgit-repo-skill` |
 | Codex | `$cgit-repo-skill` |
 | Pi | `/cgit`, or `/cgit zh` or `/cgit en` to select the report language |
-| Manually loaded DeepSeek harness or other agent | `Read <install-dir>/SKILL.md and run Step1 against the current working directory. Report in English.` Replace the install directory with yours. |
+| Other skill-aware hosts | Select `cgit-repo-skill` in the host's skill picker. |
 
 The first run collects the baseline only. It stops outside a Git worktree and preserves any existing `tree.md`. To go further, ask for “Step2: generate `project_summary.md`.” After the architecture review, you can request a `repo_handover.md` handover report.
 

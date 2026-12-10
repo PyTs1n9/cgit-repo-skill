@@ -8,26 +8,28 @@
 
 ## 安装
 
-准备好 Git、Bash（Windows 可用 Git Bash）和 Node.js。下面按智能体**选一种**安装方式。示例使用 [GitHub](https://github.com/PyTs1n9/cgit-repo-skill)；`git clone` 也可以使用 [Gitee 镜像](https://gitee.com/PyTs1N9/cgit-repo-skill)。
+需要 Git、Bash（Windows 可用 Git Bash）和 Node.js。按智能体选择一条命令，无需手动克隆仓库或选择 Skill 目录。
 
-| 智能体 | 如何安装 |
+| 智能体 | 安装命令 |
 | --- | --- |
-| Claude Code | 在目标项目根目录运行 `git clone https://github.com/PyTs1n9/cgit-repo-skill.git .claude/skills/cgit-repo-skill`，再打开 Claude Code。 |
-| Codex | 在目标项目根目录运行 `git clone https://github.com/PyTs1n9/cgit-repo-skill.git .agents/skills/cgit-repo-skill`，再打开 Codex。 |
-| Pi | 在存放工具的目录运行 `git clone https://github.com/PyTs1n9/cgit-repo-skill.git`，然后执行 `pi install ./cgit-repo-skill`。已有会话输入 `/reload`。 |
-| DeepSeek harness | 如果通过 Claude Code 使用 DeepSeek，按 Claude Code 一行安装。如果使用其他 DeepSeek 客户端且它没有 Skill 安装器，按下一行手动加载；模型名称不决定安装目录。 |
-| 其他智能体 | 在智能体可读的位置运行 `git clone https://github.com/PyTs1n9/cgit-repo-skill.git`。保留整个目录，记下 `SKILL.md` 的位置。智能体需要有本地文件和终端权限。 |
+| Claude Code | `npx --yes skills@latest add PyTs1n9/cgit-repo-skill -a claude-code --copy -y` |
+| Codex | `npx --yes skills@latest add PyTs1n9/cgit-repo-skill -a codex --copy -y` |
+| Pi | `pi install git:github.com/PyTs1n9/cgit-repo-skill` |
+| DeepSeek harness | 若通过 Claude Code 使用 DeepSeek，使用 Claude Code 的命令；其他客户端按实际宿主选择。 |
+| 其他智能体 | `npx skills@latest add PyTs1n9/cgit-repo-skill`，按提示选择支持的宿主。 |
+
+`npx` 命令默认安装到当前项目，请在目标项目根目录执行；加 `-g` 可安装到用户级目录。Pi 命令默认安装到用户配置，并一起注册 `/cgit`。安装后重新打开智能体会话；Pi 中也可输入 `/reload`。
 
 ## 运行
 
-在**要分析的仓库**打开会话，根目录或子目录均可。不要在刚下载的 Skill 目录中启动，除非你想分析 Skill 自身。
+在**要分析的仓库**打开会话，根目录或子目录均可。
 
 | 智能体 | 在会话中输入 |
 | --- | --- |
 | Claude Code（含使用 DeepSeek 模型时） | `/cgit-repo-skill` |
 | Codex | `$cgit-repo-skill` |
 | Pi | `/cgit`，或用 `/cgit zh`、`/cgit en` 指定报告语言 |
-| 手动加载的 DeepSeek harness 或其他智能体 | `读取 <安装目录>/SKILL.md，以当前工作目录为目标执行 Step1，用中文输出。` 请替换安装目录。 |
+| 其他支持 Skill 的宿主 | 使用宿主的 Skill 选择器选择 `cgit-repo-skill`。 |
 
 首次运行只做基线采集：不在 Git 工作树中就停止；已有 `tree.md` 会保留。需要进一步接手时，再要求“执行 Step2，生成 `project_summary.md`”；完成架构分析后，可要求生成 `repo_handover.md`。
 

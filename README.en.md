@@ -102,7 +102,7 @@ After installing, open a new session **in the repository you want to inspect**, 
 
 | Agent | Enter in the session |
 | --- | --- |
-| DeepSeek Harness | Open a DSH session in the target project and ask: “Use `cgit-repo-skill` to inspect this repository.” |
+| DeepSeek Harness | `/cgit-repo-skill`, or ask “Use cgit-repo-skill to inspect this repository.” |
 | Claude Code | Type `/` and select the plugin's `cgit-repo-skill` skill |
 | Codex | `$cgit-repo-skill` |
 | Pi | `/cgit`, or `/cgit zh` or `/cgit en` to select the report language |

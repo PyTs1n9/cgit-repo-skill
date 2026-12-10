@@ -102,7 +102,7 @@ npx skills@latest add PyTs1n9/cgit-repo-skill
 
 | 智能体 | 在会话中输入 |
 | --- | --- |
-| DeepSeek Harness | 在目标项目打开 DSH 会话，输入「使用 `cgit-repo-skill` 检查当前仓库」。 |
+| DeepSeek Harness | `/cgit-repo-skill`；也可输入「使用 cgit-repo-skill 检查当前仓库」。 |
 | Claude Code | 输入 `/`，选择插件提供的 `cgit-repo-skill` 技能 |
 | Codex | `$cgit-repo-skill` |
 | Pi | `/cgit`，或用 `/cgit zh`、`/cgit en` 指定报告语言 |

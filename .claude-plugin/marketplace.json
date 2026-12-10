@@ -1,0 +1,8 @@
+{
+  "name": "pyts1n9",
+  "description": "Repository onboarding skills maintained by PyTs1n9.",
+  "owner": {"name": "PyTs1n9"},
+  "plugins": [
+    {"name": "cgit-repo-skill", "source": "./", "description": "Collect a safe Git repository onboarding baseline.", "version": "0.1.0"}
+  ]
+}

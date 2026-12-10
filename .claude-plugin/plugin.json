@@ -1,0 +1,9 @@
+{
+  "name": "cgit-repo-skill",
+  "version": "0.1.0",
+  "description": "Collect a safe Git repository onboarding baseline.",
+  "author": {"name": "PyTs1n9"},
+  "repository": "https://github.com/PyTs1n9/cgit-repo-skill",
+  "license": "MIT",
+  "skills": ["./skills/cgit-repo-skill"]
+}

@@ -8,7 +8,7 @@
   ],
   "pi": {
     "skills": [
-      "."
+      "./skills/cgit-repo-skill"
     ],
     "prompts": [
       "./prompts/cgit.md"

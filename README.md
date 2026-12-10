@@ -8,25 +8,96 @@
 
 ## 安装
 
-需要 Git、Bash（Windows 可用 Git Bash）和 Node.js。按智能体选择一条命令，无需手动克隆仓库或选择 Skill 目录。
+### 1. 获取 Skill
 
-| 智能体 | 安装命令 |
-| --- | --- |
-| Claude Code | `npx --yes skills@latest add PyTs1n9/cgit-repo-skill -a claude-code --copy -y` |
-| Codex | `npx --yes skills@latest add PyTs1n9/cgit-repo-skill -a codex --copy -y` |
-| Pi | `pi install git:github.com/PyTs1n9/cgit-repo-skill` |
-| DeepSeek harness | 若通过 Claude Code 使用 DeepSeek，使用 Claude Code 的命令；其他客户端按实际宿主选择。 |
-| 其他智能体 | `npx skills@latest add PyTs1n9/cgit-repo-skill`，按提示选择支持的宿主。 |
+准备 Git、Bash（Windows 可用 Git Bash）和 Node.js，然后展开你的智能体。**每个宿主只选一种安装方式**：原生插件由宿主管理；`npx skills` 则把可编辑的 Skill 安装到项目目录。两种方式用的是同一份 Skill。
 
-`npx` 命令默认安装到当前项目，请在目标项目根目录执行；加 `-g` 可安装到用户级目录。Pi 命令默认安装到用户配置，并一起注册 `/cgit`。安装后重新打开智能体会话；Pi 中也可输入 `/reload`。
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+```bash
+claude plugin marketplace add PyTs1n9/cgit-repo-skill
+claude plugin install cgit-repo-skill@pyts1n9
+```
+
+第一条注册本项目自己的插件市场，第二条安装插件；无需加入官方市场。
+
+</details>
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+```bash
+codex plugin marketplace add PyTs1n9/cgit-repo-skill
+codex plugin add cgit-repo-skill@pyts1n9
+```
+
+`pyts1n9` 是市场名，`cgit-repo-skill` 是插件名。如果你的 Codex 没有 `plugin` 子命令，请升级，或使用下方 `npx` 方式。
+
+</details>
+
+<details>
+<summary><strong>DeepSeek Harness（DSH）</strong></summary>
+
+在目标项目根目录执行：
+
+```bash
+npx --yes skills@latest add PyTs1n9/cgit-repo-skill -a universal --copy -y
+```
+
+这会把 Skill 安装到 `.agents/skills/cgit-repo-skill/`，属于 [DeepSeek Harness 官方支持的项目级技能目录](https://github.com/deepseek-ai/deepseek-harness/blob/main/docs/subsystems/skills.md)。
+
+</details>
+
+<details>
+<summary><strong>GitHub Copilot CLI</strong></summary>
+
+```bash
+copilot plugin marketplace add PyTs1n9/cgit-repo-skill
+copilot plugin install cgit-repo-skill@pyts1n9
+```
+
+</details>
+
+<details>
+<summary><strong>Gemini CLI</strong></summary>
+
+```bash
+gemini skills install https://github.com/PyTs1n9/cgit-repo-skill.git --path skills/cgit-repo-skill
+```
+
+</details>
+
+<details>
+<summary><strong>Pi</strong></summary>
+
+```bash
+pi install git:github.com/PyTs1n9/cgit-repo-skill
+```
+
+此方式同时注册 `/cgit`。已有会话执行 `/reload`。
+
+</details>
+
+<details>
+<summary><strong>其他智能体，或需要可编辑文件</strong></summary>
+
+```bash
+npx skills@latest add PyTs1n9/cgit-repo-skill
+```
+
+在目标项目运行，按提示选择宿主，或追加 `-a codex` 等参数。已用 `npx` 安装且能正常使用的用户不需要改装插件。
+
+</details>
 
 ## 运行
 
-在**要分析的仓库**打开会话，根目录或子目录均可。
+安装后在**要分析的仓库**打开新会话，根目录或子目录均可。
 
 | 智能体 | 在会话中输入 |
 | --- | --- |
-| Claude Code（含使用 DeepSeek 模型时） | `/cgit-repo-skill` |
+| DeepSeek Harness | 在目标项目打开 DSH 会话，输入「使用 `cgit-repo-skill` 检查当前仓库」。 |
+| Claude Code | 输入 `/`，选择插件提供的 `cgit-repo-skill` 技能 |
 | Codex | `$cgit-repo-skill` |
 | Pi | `/cgit`，或用 `/cgit zh`、`/cgit en` 指定报告语言 |
 | 其他支持 Skill 的宿主 | 使用宿主的 Skill 选择器选择 `cgit-repo-skill`。 |

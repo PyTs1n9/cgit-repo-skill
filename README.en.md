@@ -8,25 +8,96 @@ Before changing an unfamiliar repository, find out where the code lives, which e
 
 ## Installation
 
-You'll need Git, Bash (Git Bash on Windows), and Node.js. Pick one command for your agent. The installer handles the download and the skill directory.
+### 1. Get the skill
 
-| Agent | Install command |
-| --- | --- |
-| Claude Code | `npx --yes skills@latest add PyTs1n9/cgit-repo-skill -a claude-code --copy -y` |
-| Codex | `npx --yes skills@latest add PyTs1n9/cgit-repo-skill -a codex --copy -y` |
-| Pi | `pi install git:github.com/PyTs1n9/cgit-repo-skill` |
-| DeepSeek harness | For DeepSeek through Claude Code, use the Claude Code command. Otherwise select the client you actually use. |
-| Any other agent | `npx skills@latest add PyTs1n9/cgit-repo-skill` and select a supported host when prompted. |
+You'll need Git, Bash (Git Bash on Windows), and Node.js. **Pick one method per host.** The native plugin is managed by your agent; `npx skills` installs editable skill files in your project. Both deliver the same skill.
 
-Run the `npx` commands from your target project root for a project-local install, or add `-g` for a user-wide install. The Pi command installs at user scope and also registers `/cgit`. Reopen the agent session after installing, or enter `/reload` in Pi.
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+```bash
+claude plugin marketplace add PyTs1n9/cgit-repo-skill
+claude plugin install cgit-repo-skill@pyts1n9
+```
+
+The first command registers this project's own marketplace; the second installs the plugin. No official marketplace listing is required.
+
+</details>
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+```bash
+codex plugin marketplace add PyTs1n9/cgit-repo-skill
+codex plugin add cgit-repo-skill@pyts1n9
+```
+
+`pyts1n9` is the marketplace and `cgit-repo-skill` is the plugin. If your Codex CLI lacks the `plugin` subcommand, upgrade it or use the `npx` option below.
+
+</details>
+
+<details>
+<summary><strong>DeepSeek Harness (DSH)</strong></summary>
+
+From the target project root, run:
+
+```bash
+npx --yes skills@latest add PyTs1n9/cgit-repo-skill -a universal --copy -y
+```
+
+This installs into `.agents/skills/cgit-repo-skill/`, a [project skill location supported by DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/main/docs/subsystems/skills.md).
+
+</details>
+
+<details>
+<summary><strong>GitHub Copilot CLI</strong></summary>
+
+```bash
+copilot plugin marketplace add PyTs1n9/cgit-repo-skill
+copilot plugin install cgit-repo-skill@pyts1n9
+```
+
+</details>
+
+<details>
+<summary><strong>Gemini CLI</strong></summary>
+
+```bash
+gemini skills install https://github.com/PyTs1n9/cgit-repo-skill.git --path skills/cgit-repo-skill
+```
+
+</details>
+
+<details>
+<summary><strong>Pi</strong></summary>
+
+```bash
+pi install git:github.com/PyTs1n9/cgit-repo-skill
+```
+
+This also registers `/cgit`. Enter `/reload` in an existing session.
+
+</details>
+
+<details>
+<summary><strong>Any other agent, or editable files</strong></summary>
+
+```bash
+npx skills@latest add PyTs1n9/cgit-repo-skill
+```
+
+Run this from the target project. Pick your host when prompted, or append a flag such as `-a codex`. Existing `npx` users need not switch to the plugin.
+
+</details>
 
 ## Run
 
-Open a session **in the repository you want to inspect**, at the root or in a subdirectory.
+After installing, open a new session **in the repository you want to inspect**, at the root or in a subdirectory.
 
 | Agent | Enter in the session |
 | --- | --- |
-| Claude Code (including with a DeepSeek model) | `/cgit-repo-skill` |
+| DeepSeek Harness | Open a DSH session in the target project and ask: “Use `cgit-repo-skill` to inspect this repository.” |
+| Claude Code | Type `/` and select the plugin's `cgit-repo-skill` skill |
 | Codex | `$cgit-repo-skill` |
 | Pi | `/cgit`, or `/cgit zh` or `/cgit en` to select the report language |
 | Other skill-aware hosts | Select `cgit-repo-skill` in the host's skill picker. |

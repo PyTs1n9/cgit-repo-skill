@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runtime fixtures only. No model, credentials or existing target repository required.
 set -eu -o pipefail
-skill=$(cd "$(dirname "$0")/.." && pwd -P)
+skill=$(cd "$(dirname "$0")/../skills/cgit-repo-skill" && pwd -P)
 gate="$skill/scripts/repo-root.sh"
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT

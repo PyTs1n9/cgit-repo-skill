@@ -11,7 +11,7 @@ Collect Git status, project structure, development conventions, build informatio
 # Safety and Execution Constraints
 - First inspect git status, the current branch, remotes, and clues about the default branch.
 - Do not automatically run git pull, merge, rebase, reset, checkout, clean, stash, cherry-pick, or other operations that may change the working tree or branch state.
-- If remote information is needed, prefer read-only queries. fetch may update local Git metadata, so only run it when the environment allows it and it is genuinely necessary, and explain why.
+- Use only existing local metadata for information about remotes.
 - If uncommitted changes, untracked files, or conflicts are found, do not overwrite, clean, or move them.
 - Do not read or output .env files, secret files, credentials, private keys, or other sensitive content. For environment configuration, inspect only variable names or example files such as .env.example.
 - Before running commands, inspect the source of project scripts and commands. Do not automatically install dependencies, start services, run database migrations, access external services, or execute unknown scripts that may have side effects.
@@ -43,7 +43,7 @@ Collect Git status, project structure, development conventions, build informatio
 
 4. Evaluate build and test setup:
    - Identify recommended build, test, lint, and type-check commands from project documentation, configuration files, and CI
-   - Run them only when dependencies are already installed, the command source is trusted, and execution will not trigger external side effects
+   - Record command sources as discovered, not run
    - Do not automatically install dependencies, start external services, run migrations, or use real credentials
    - Record the exact commands that were actually executed, their exit status, and key errors or results
    - For commands not executed, state why; never report "not executed" as "passed"

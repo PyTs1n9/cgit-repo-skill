@@ -24,10 +24,25 @@ Invoke `cgit-repo-skill` through the host's skill selector or by explicitly requ
 
 Before reading the target repository or either workflow template, run the bundled read-only gate **once from the user's current working directory**:
 
-**On Windows, use Git for Windows' Bash explicitly.** Invoke `bin/bash.exe` by absolute path from the trusted Git for Windows installation (adjust the example for a custom install). Do not resolve bare `bash` via PATH or fall back to WSL. For example, in PowerShell:
+**On Windows, use Git for Windows' Bash explicitly.** Do not guess the installation drive, invoke bare `bash`, or fall back to WSL. In PowerShell, locate Bash from the trusted Git for Windows executable on PATH and verify it exists before invoking the gate:
 
 ```powershell
-& 'C:/Program Files/Git/bin/bash.exe' '<absolute skill directory>/scripts/repo-root.sh'
+$gitExe = (Get-Command git.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Path
+# Ask Git itself first; git.exe on PATH may be a package-manager shim.
+$shell = & $gitExe var GIT_SHELL_PATH 2>$null
+if ($LASTEXITCODE -eq 0 -and $shell -and [IO.Path]::IsPathRooted($shell)) {
+    $gitBash = Join-Path (Split-Path -Parent $shell) 'bash.exe'
+} elseif ($gitExe -match '^(?<prefix>.+?)\\(?:cmd|bin|mingw(?:32|64)\\bin)\\git\.exe$') {
+    # Older Git versions may not report GIT_SHELL_PATH.
+    $gitBash = Join-Path $Matches['prefix'] 'bin\bash.exe'
+} else {
+    throw 'Cannot locate Git Bash. Check the Git for Windows installation.'
+}
+if (-not (Test-Path -LiteralPath $gitBash -PathType Leaf)) {
+    throw 'Git Bash not found in the detected installation. Ask for the absolute Git Bash path.'
+}
+& $gitBash '<absolute skill directory>/scripts/repo-root.sh'
+exit $LASTEXITCODE
 ```
 
 Pass the installed script's absolute Windows path (e.g. `D:/...`). If Git Bash is unavailable or its location is unknown, stop before reading the repository and ask for the installation path or installation of Git for Windows.

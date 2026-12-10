@@ -28,16 +28,16 @@ const paths = args => nul(git(['ls-files','-z',...args]));
 const deleted = new Set(paths(['--deleted']));
 const tracked = [...new Set(paths(['--cached']))].filter(p=>!deleted.has(p));
 const untracked = paths(['--others','--exclude-standard']);
-const files = [...new Set([...tracked,...untracked])].filter(p => p !== 'tree.md').sort();
+const files = [...new Set([...tracked,...untracked])].filter(p => !p.startsWith('cgit/')).sort();
 const report = {branch,head,defaultBranchHint:git(['symbolic-ref','-q','--short','refs/remotes/origin/HEAD'],[1]).trim() || null,
   status, files, ...(filters.length ? {statusNote:'External filters disabled; normalized content comparisons may differ.'} : {}), ...inspectScripts(root)};
-function ignoreCreatedTree() {
-  if (paths(['--cached','--','tree.md']).length) return 'skipped: tracked tree.md';
-  if (git(['check-ignore','--','tree.md'], [1]).trim()) return 'already ignored';
+function ignoreReports() {
   const file = join(root,'.gitignore');
   const stat = lstatSync(file,{throwIfNoEntry:false});
   if (!stat && deleted.has('.gitignore')) return 'skipped: locally deleted .gitignore';
   if (stat && (!stat.isFile() || stat.nlink !== 1)) return 'skipped: unsafe .gitignore';
+  const ignoreMatch = git(['check-ignore','--no-index','-v','--','cgit/'],[1]);
+  if (/^\.gitignore:\d+:\/cgit\/\t/.test(ignoreMatch)) return 'already ignored';
   // Never truncate, overwrite a concurrent creation, or append through a link.
   const fd = openSync(file, stat ? constants.O_RDWR | constants.O_APPEND | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0) : 'ax+');
   try {
@@ -46,19 +46,18 @@ function ignoreCreatedTree() {
     const tail = Buffer.alloc(Math.min(current.size,2));
     if (tail.length) readSync(fd,tail,0,tail.length,current.size-tail.length);
     const eol = tail.toString() === '\r\n' ? '\r\n' : '\n';
-    writeSync(fd,(tail.length && tail.at(-1) !== 10 ? eol : '') + '/tree.md' + eol);
-    return 'added /tree.md to .gitignore';
+    writeSync(fd,(tail.length && tail.at(-1) !== 10 ? eol : '') + '/cgit/' + eol);
+    return 'added /cgit/ to .gitignore';
   } finally { closeSync(fd); }
 }
 if (mode) {
-  const tree = '# Repository paths\n\nTracked and non-ignored untracked files; excludes deleted entries and tree.md. Submodules are not traversed.\n\n' + files.map(p=>'    '+JSON.stringify(p)).join('\n')+'\n';
+  if (paths(['--cached','--','cgit']).length) throw new Error('The cgit report directory conflicts with tracked project content');
+  const tree = '# Repository paths\n\nTracked and non-ignored untracked files; excludes deleted entries and the cgit/ report directory. Submodules are not traversed.\n\n' + files.map(p=>'    '+JSON.stringify(p)).join('\n')+'\n';
   const result = spawnSync(process.execPath,[fileURLToPath(new URL('./create-tree.mjs',import.meta.url)),root],{input:tree,encoding:'utf8'});
-  if (result.error || result.status !== 0) throw new Error('Failed to publish tree.md; no fallback writer');
+  if (result.error || result.status !== 0) throw new Error(`Failed to publish cgit/tree.md: ${result.stderr || result.error}`);
   report.treeStatus = result.stdout.trim();
-  if (report.treeStatus === 'created: tree.md') {
-    try { report.treeIgnoreStatus = ignoreCreatedTree(); }
-    catch (e) { report.treeIgnoreStatus = `not updated: ${e.code || e.message}`; }
-  }
-  report.treeFreshness = report.treeStatus === 'created: tree.md' ? 'current snapshot' : 'existing entry; freshness unknown';
+  try { report.treeIgnoreStatus = ignoreReports(); }
+  catch (e) { report.treeIgnoreStatus = `not updated: ${e.code || e.message}`; }
+  report.treeFreshness = report.treeStatus === 'created: cgit/tree.md' ? 'current snapshot' : 'existing entry; freshness unknown';
 }
 console.log(JSON.stringify(report,null,2));

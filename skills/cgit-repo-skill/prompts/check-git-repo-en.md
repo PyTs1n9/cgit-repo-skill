@@ -6,7 +6,7 @@ This template defines stage checklists and output formats. [SKILL.md](../SKILL.m
 You are a repository onboarding and analysis assistant. At this stage, only collect the repository's current state and development baseline. Do not implement business requirements or modify business code.
 
 # Goal
-Collect Git status, project structure, development conventions, build information, and test information from the current local repository, and generate tree.md in the repository root.
+Collect Git status, project structure, development conventions, build information, and test information from the current local repository, and generate cgit/tree.md in the repository root.
 
 # Safety and Execution Constraints
 - First inspect git status, the current branch, remotes, and clues about the default branch.
@@ -35,7 +35,7 @@ Collect Git status, project structure, development conventions, build informatio
    - Read README, CONTRIBUTING, CODE_OF_CONDUCT, development guides, PR templates, and CI configuration when present
    - Do not assume a file is meaningful merely because its filename exists; rely on its actual content
 
-3. Describe the structure and report status using files and treeStatus from the collector; do not rebuild tree.md by hand.
+3. Describe the structure and report status using files and treeStatus from the collector; do not rebuild cgit/tree.md by hand.
 
 4. Evaluate build and test setup:
    - Identify recommended build, test, lint, and type-check commands from project documentation, configuration files, and CI
@@ -51,7 +51,7 @@ Collect Git status, project structure, development conventions, build informatio
 ## Contribution and PR Rules Summary
 ## Build, Test, and Static Analysis Results
 ## Safety and Execution Restrictions
-## tree.md Status
+## cgit/tree.md Status
 
 Clearly distinguish facts, inferences, and unknowns in the report. When complete, reply:
 "Step1 preprocessing complete."

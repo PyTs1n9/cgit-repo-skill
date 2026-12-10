@@ -17,8 +17,8 @@ step1_writer() (
 )
 for cwd in "$repo" "$repo/src"; do
   step1_writer "$cwd"
-  test -f "$repo/tree.md" && test ! -e "$repo/src/tree.md" || exit 1
-  rm "$repo/tree.md"
+  test -f "$repo/cgit/tree.md" && test ! -e "$repo/src/cgit/tree.md" || exit 1
+  rm "$repo/cgit/tree.md"
 done
 if step1_writer "$outside"; then exit 1; fi
 test -z "$(ls -A "$outside")"
@@ -27,18 +27,18 @@ for var in GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR GIT_INDEX_FILE; do
   test ! -s "$tmp/root"
 done
 if (export GIT_DIR="$repo/.git" GIT_WORK_TREE="$repo"; step1_writer "$outside"); then exit 1; fi
-test ! -e "$repo/tree.md"
+test ! -e "$repo/cgit/tree.md"
 test -z "$(ls -A "$outside")"
 printf 'PASS: root/subdir, non-worktree, Git overrides\n'
 printf 'user content\r\n' > "$tmp/expected"
-cp "$tmp/expected" "$repo/tree.md"
+cp "$tmp/expected" "$repo/cgit/tree.md"
 step1_writer "$repo"
-cmp "$tmp/expected" "$repo/tree.md"
-rm "$repo/tree.md"
+cmp "$tmp/expected" "$repo/cgit/tree.md"
+rm "$repo/cgit/tree.md"
 # Use native symlinks, not Git Bash ln's possible copy emulation.
-node -e 'require("node:fs").symlinkSync(process.argv[1], process.argv[2], "file")' "$tmp/expected" "$repo/tree.md"
+node -e 'require("node:fs").symlinkSync(process.argv[1], process.argv[2], "file")' "$tmp/expected" "$repo/cgit/tree.md"
 step1_writer "$repo"
-node -e 'if (!require("node:fs").lstatSync(process.argv[1]).isSymbolicLink()) process.exit(1)' "$repo/tree.md"
+node -e 'if (!require("node:fs").lstatSync(process.argv[1]).isSymbolicLink()) process.exit(1)' "$repo/cgit/tree.md"
 printf 'user content\r\n' | cmp - "$tmp/expected"
 rm "$tmp/expected"
 step1_writer "$repo"

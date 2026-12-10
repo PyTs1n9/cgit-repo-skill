@@ -1,7 +1,7 @@
-# Step2 | Generate project_summary.md
+# Step2 | Generate cgit/project_summary.md
 ```text
 # Goal
-Based on the Step1 results and actual repository files, generate or update project_summary.md in the repository root. This stage only organizes project information and does not implement business code.
+Based on the Step1 results and actual repository files, generate or update cgit/project_summary.md in the repository root. This stage only organizes project information and does not implement business code.
 
 # Constraints
 - Prefer verifiable information from the repository. Do not fill unknown facts based on the project name or common conventions.
@@ -68,7 +68,7 @@ After saving, check the document for unsupported conclusions, sensitive informat
 Build enough understanding of the project to support later targeted development. Do not claim to understand every line of the repository; conclusions must be supported by files or configuration evidence.
 
 # Reading Scope
-Read tree.md, project_summary.md, README, primary configuration files, application entry points, and source code and tests related to core flows.
+Read cgit/tree.md, cgit/project_summary.md, README, primary configuration files, application entry points, and source code and tests related to core flows.
 If the repository size or context limits make complete reading impractical, do not claim full coverage. State the unread scope and analyze modules in batches.
 
 # Analysis Requirements
@@ -99,7 +99,7 @@ When the analysis is complete, reply:
 First build a macro-level architecture map to prepare for later requirement-driven module analysis. Do not deeply inspect every submodule in this pass and do not modify code.
 
 # Reading Scope
-Read tree.md, project_summary.md, README, top-level build and dependency configuration, CI configuration, and primary deployment configuration when present.
+Read cgit/tree.md, cgit/project_summary.md, README, top-level build and dependency configuration, CI configuration, and primary deployment configuration when present.
 Based on project size, sample the most important entry points and module index files. Do not traverse all source code merely to claim complete coverage.
 
 # Analysis Requirements
@@ -157,10 +157,10 @@ When complete, reply:
 "Module [module name] analysis complete."
 ```
 
-# Step4 | Generate repo_handover.md
+# Step4 | Generate cgit/repo_handover.md
 ```text
 # Goal
-Based on tree.md, project_summary.md, macro architecture analysis, and any completed targeted module analysis, generate or update repo_handover.md in the repository root.
+Based on cgit/tree.md, cgit/project_summary.md, macro architecture analysis, and any completed targeted module analysis, generate or update cgit/repo_handover.md in the repository root.
 
 # Constraints
 - Record only content supported by existing evidence. Write "unknown" or "to be confirmed" for uncertain information; do not guess.
@@ -238,7 +238,7 @@ The following constraints apply to subsequent code changes, testing, commit reco
 
 # Companion | Subsequent Day-to-Day Development Instruction
 ```text
-Use repo_handover.md, project_summary.md, and the constraints in this Skill as references to complete the following requirement.
+Use cgit/repo_handover.md, cgit/project_summary.md, and the constraints in this Skill as references to complete the following requirement.
 
 # Current Requirement
 [paste bug, feature, or PR requirement]

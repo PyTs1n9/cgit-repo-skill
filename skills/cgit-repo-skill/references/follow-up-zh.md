@@ -1,7 +1,7 @@
-# Step2｜生成 project_summary.md
+# Step2｜生成 cgit/project_summary.md
 ```text
 # 目标
-基于 Step1 的采集结果和仓库中的实际文件，在仓库根目录生成或更新 project_summary.md。此阶段只整理项目信息，不实现业务代码。
+基于 Step1 的采集结果和仓库中的实际文件，在仓库根目录生成或更新 cgit/project_summary.md。此阶段只整理项目信息，不实现业务代码。
 
 # 约束
 - 优先引用仓库内可核查的信息；不要根据项目名称或常见惯例补全未知事实。
@@ -68,7 +68,7 @@
 建立足以支持后续定向开发的项目理解。不要声称已理解仓库中的每一行代码；结论应有文件或配置依据。
 
 # 阅读范围
-阅读 tree.md、project_summary.md、README、主要配置文件、程序入口，以及与核心流程相关的源码和测试。
+阅读 cgit/tree.md、cgit/project_summary.md、README、主要配置文件、程序入口，以及与核心流程相关的源码和测试。
 如果仓库规模或上下文长度不适合一次读取，不要强行声称完整阅读；说明未读范围，并按模块分批分析。
 
 # 分析要求
@@ -99,7 +99,7 @@
 先建立宏观架构地图，为后续按需求定向分析模块做准备。本轮不深入逐个子模块，不修改代码。
 
 # 阅读范围
-阅读 tree.md、project_summary.md、README、顶层构建与依赖配置、CI 配置和主要部署配置（如存在）。
+阅读 cgit/tree.md、cgit/project_summary.md、README、顶层构建与依赖配置、CI 配置和主要部署配置（如存在）。
 根据项目规模，抽样阅读最关键的入口和模块索引文件。不要为了声称覆盖完整而遍历全部源码。
 
 # 分析要求
@@ -157,10 +157,10 @@
 “模块【模块名称】分析已完成。”
 ```
 
-# Step4｜生成 repo_handover.md
+# Step4｜生成 cgit/repo_handover.md
 ```text
 # 目标
-基于 tree.md、project_summary.md、宏观架构分析及已经完成的定向模块分析，在仓库根目录生成或更新 repo_handover.md。
+基于 cgit/tree.md、cgit/project_summary.md、宏观架构分析及已经完成的定向模块分析，在仓库根目录生成或更新 cgit/repo_handover.md。
 
 # 约束
 - 只记录已有证据支持的内容。未知信息写“未知”或“待确认”，不要猜测。
@@ -238,7 +238,7 @@
 
 # 配套｜后续日常开发指令
 ```text
-参考 repo_handover.md、project_summary.md 和本 Skill 中的约束完成以下需求。
+参考 cgit/repo_handover.md、cgit/project_summary.md 和本 Skill 中的约束完成以下需求。
 
 # 本次需求
 【粘贴 bug、功能或 PR 需求】

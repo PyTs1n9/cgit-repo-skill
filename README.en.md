@@ -2,160 +2,78 @@
 
 [中文](README.md) · **English**
 
-## Introduction
+Invoke this skill in a Git worktree to inspect existing changes, locate entry points, trace module relationships, and prepare a handover. Reports live in `cgit/` at the root of the repository you are inspecting.
 
-Before changing an unfamiliar repository, find out where the code lives, which edits are already in the working tree, and which build and test commands the project actually uses. `cgit-repo-skill` asks your coding agent to collect that baseline and create `tree.md` at the repository root. Its report separates verified facts from configuration-based inferences and open questions.
+## First run
 
-## Installation
+1. Install Git, Bash, and Node.js. On Windows, the skill locates Git for Windows through `git.exe` and uses its Bash.
+2. Ask your agent to `Install cgit-repo-skill from https://github.com/PyTs1n9/cgit-repo-skill`. Manual installation commands appear below.
+3. Open a new conversation **in the repository you want to inspect**. A subdirectory works too. Enter `$cgit-repo-skill` in Codex or `/cgit` in Pi. In other hosts, select the skill or ask the agent to use it to inspect the current repository.
+4. Let Steps 1–4 finish in the same turn. Open `cgit/repo_handover.md` and use the risks and open questions to choose a first development task.
 
-Send this to your agent:
+## What each stage produces
 
-```text
-Please install the cgit-repo-skill skill from https://github.com/PyTs1n9/cgit-repo-skill for me.
-```
-
-### Manual installation by agent
-
-You'll need Git, Bash (on Windows, Git Bash from Git for Windows is required; WSL is not used), and Node.js. **Pick one method per host.** The native plugin is managed by your agent; `npx skills` installs editable skill files in your project. Both deliver the same skill.
-
-<details>
-<summary><strong>Claude Code</strong></summary>
-
-```bash
-claude plugin marketplace add PyTs1n9/cgit-repo-skill
-claude plugin install cgit-repo-skill@pyts1n9
-```
-
-The first command registers this project's own marketplace; the second installs the plugin. No official marketplace listing is required.
-
-</details>
-
-<details>
-<summary><strong>Codex</strong></summary>
-
-```bash
-codex plugin marketplace add PyTs1n9/cgit-repo-skill
-codex plugin add cgit-repo-skill@pyts1n9
-```
-
-`pyts1n9` is the marketplace and `cgit-repo-skill` is the plugin. If your Codex CLI lacks the `plugin` subcommand, upgrade it or use the `npx` option below.
-
-</details>
-
-<details>
-<summary><strong>DeepSeek Harness (DSH)</strong></summary>
-
-From the target project root, run:
-
-```bash
-npx --yes skills@latest add PyTs1n9/cgit-repo-skill -a universal --copy -y
-```
-
-This installs into `.agents/skills/cgit-repo-skill/`, a [project skill location supported by DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/main/docs/subsystems/skills.md).
-
-</details>
-
-<details>
-<summary><strong>GitHub Copilot CLI</strong></summary>
-
-```bash
-copilot plugin marketplace add PyTs1n9/cgit-repo-skill
-copilot plugin install cgit-repo-skill@pyts1n9
-```
-
-</details>
-
-<details>
-<summary><strong>Gemini CLI</strong></summary>
-
-```bash
-gemini skills install https://github.com/PyTs1n9/cgit-repo-skill.git --path skills/cgit-repo-skill
-```
-
-</details>
-
-<details>
-<summary><strong>Pi</strong></summary>
-
-```bash
-pi install git:github.com/PyTs1n9/cgit-repo-skill
-```
-
-This also registers `/cgit`. Enter `/reload` in an existing session.
-
-</details>
-
-<details>
-<summary><strong>Any other agent, or editable files</strong></summary>
-
-```bash
-npx skills@latest add PyTs1n9/cgit-repo-skill
-```
-
-Run this from the target project. Pick your host when prompted, or append a flag such as `-a codex`. Existing `npx` users need not switch to the plugin.
-
-</details>
-
-## Run
-
-After installing, open a new session **in the repository you want to inspect**, at the root or in a subdirectory.
-
-| Agent | Enter in the session |
+| Stage | Result |
 | --- | --- |
-| DeepSeek Harness | `/cgit-repo-skill`, or ask “Use cgit-repo-skill to inspect this repository.” |
-| Claude Code | Type `/` and select the plugin's `cgit-repo-skill` skill |
-| Codex | `$cgit-repo-skill` |
-| Pi | `/cgit`, or `/cgit zh` or `/cgit en` to select the report language |
-| Other skill-aware hosts | Select `cgit-repo-skill` in the host's skill picker. |
+| Step1 · Baseline | Verifies the Git root, branch, working changes, and file inventory. Creates `cgit/tree.md`. Later runs preserve the snapshot and collect a fresh inventory for analysis. |
+| Step2 · Project summary | `cgit/project_summary.md` describes the project, entry points, suggested reading, and sources for start, test, and build commands. |
+| Step3 · Architecture | Traces core modules and data flow. For large projects the first pass covers boundaries, integration points, and areas that need a focused review. |
+| Step4 · Handover | `cgit/repo_handover.md` brings together architecture, development practices, risks, and open questions. |
+| Step5 · Development | Give the agent a task. It assesses the impact, preserves existing edits, and follows project conventions during implementation and verification. |
 
-The first run inspects local evidence only; it never runs the project's test, build or setup scripts. It stops outside a Git worktree and preserves any existing `tree.md` as a historical file of unknown freshness. The current path inventory is always collected again.
+Onboarding uses local static evidence. Commands marked *unverified* were found in documentation or configuration and have yet to run. The agent reports a failed root check or a conflict with an existing report before proceeding.
 
-Example baseline (excerpt from the automated test repository):
-
-```text
-Branch: main; default branch: unknown (no local origin/HEAD hint)
-Worktree: src/main.js has unstaged changes; notes.md is untracked
-Tests: package.json#scripts.test declared, not run
-Inventory: includes notes.md; excludes Git-ignored build/artifact
-```
-
-### Full onboarding in one request (default)
-
-Invoke `$cgit-repo-skill` in Codex from the target repository. The skill proceeds from **Step1** (Git baseline and `tree.md`) to **Step2** (`project_summary.md`), **Step3** (architecture and data flow; a macro review for large repositories), and **Step4** (`repo_handover.md`) without waiting for “continue” between stages. A failed gate or a conflicting report update still stops the workflow. Read the handover, then provide a concrete development task. **Step5** governs later development; it does not authorize running project commands, changing business code or pushing commits.
-
-For a quick check, ask for “Step1 only.” If Step2 is already complete, ask: “Resume at Step3, then run Step4 and generate the handover. Do not run the project.”
-
-### Manual workflow: how to request Step2
-
-When you see “Step1 preprocessing complete,” send the following message in the **same Codex or other agent conversation**. It's a chat request, not a terminal command; you don't need to invoke the skill again.
+## Report directory and Git
 
 ```text
-Run Step2: use the current repository files to generate project_summary.md in the repository root. Describe the project's purpose, main entry points, module responsibilities, and declared start and test commands. Mark anything not verified.
+repository/
+├── .gitignore
+└── cgit/
+    ├── tree.md
+    ├── project_summary.md
+    └── repo_handover.md
 ```
 
-Open `project_summary.md` in the repository root. Where `tree.md` lists files, the summary helps you decide what to read first. If you already have a specific development task, you can skip Step2 and describe it directly.
+The skill adds `/cgit/` to the root `.gitignore`. This rule covers the directory and everything beneath it, including future reports. Run `git check-ignore -v -- cgit/tree.md` to inspect the effective rule. Earlier releases wrote reports at the repository root. Those files remain available for manual review and cleanup.
 
-## Why These Skills Exist
+## Running individual stages
 
-- **Finding a test command isn't the same as passing a test.** CI may define a test suite whose dependencies aren't installed locally. The report records where the command came from, whether it ran, and what blocked it if it didn't.
-- **Taking over a project shouldn't mean taking over someone's working tree.** Start in `src/` and the report still belongs at the repository root. The agent won't discard uncommitted changes to manufacture a clean baseline.
+Send any of these requests in the same agent conversation. Replace bracketed text with your task or module path.
 
-### Compatibility checks
-
-| Host | Verified scope |
+| Goal | Message to send |
 | --- | --- |
-| Pi | The isolated session discovers `/cgit` and the native skill command. |
-| Claude Code / Codex | Local plugin installation previously tested; the release check validates Claude's plugin and marketplace manifests. |
-| DeepSeek Harness | Shared skill installation path tested; DSH session not tested. |
-| Copilot / Gemini CLI | Install instructions provided; host loading not tested. |
+| Check the worktree | Use cgit-repo-skill and run Step1 only. |
+| Turn a baseline into a summary | Run Step2, generate `cgit/project_summary.md`, and mark unverified commands. |
+| Resume after the summary | Continue at Step3. Trace the entry points and main data flow, then run Step4 and generate `cgit/repo_handover.md`. |
+| Understand one module | Run a focused Step3 review of [module path]. Identify callers, direct dependencies, and related tests. |
+| Start development | I want [expected behavior]. Describe the smallest change, affected files, and verification plan first. |
 
-Before release, run `bash tests/release.sh` for the Git gate, report evidence and write protection, Pi discovery, manifest validation, and the actual packed bilingual entry points, references and scripts. Step1 loads only the matching language entry; later stages load their references on request. These checks do not invoke a model or test full analysis in every host.
+## Manual installation
 
-## Reference
+Choose one installation method per host. Run these commands in a terminal.
 
-- [Agent Skills specification](https://agentskills.io/specification): directory layout and `SKILL.md` format.
-- [mattpocock/skills](https://github.com/mattpocock/skills): the reference for this README's per-agent installation and invocation instructions.
+| Host | Commands in execution order |
+| --- | --- |
+| Codex | `codex plugin marketplace add PyTs1n9/cgit-repo-skill` then `codex plugin add cgit-repo-skill@pyts1n9` |
+| Claude Code | `claude plugin marketplace add PyTs1n9/cgit-repo-skill` then `claude plugin install cgit-repo-skill@pyts1n9` |
+| GitHub Copilot CLI | `copilot plugin marketplace add PyTs1n9/cgit-repo-skill` then `copilot plugin install cgit-repo-skill@pyts1n9` |
+| Pi | `pi install git:github.com/PyTs1n9/cgit-repo-skill` then `/reload` in an existing session |
+| Gemini CLI | `gemini skills install https://github.com/PyTs1n9/cgit-repo-skill.git --path skills/cgit-repo-skill` |
+| DeepSeek Harness | Run `npx --yes skills@latest add PyTs1n9/cgit-repo-skill -a universal --copy -y` at the project root. |
+| Other hosts or editable installs | `npx skills@latest add PyTs1n9/cgit-repo-skill` and select the host and scope. This also works for Codex installations without the `plugin` subcommand. |
 
-## License
+## Updating an existing installation
 
-[MIT](LICENSE)
+Send this request to the agent where the skill is installed.
+
+```text
+Update cgit-repo-skill from https://github.com/PyTs1n9/cgit-repo-skill using my existing installation method and location. Flag local edits before replacing files and report the updated path.
+```
+
+For an `npx skills` installation, run `npx skills@latest add PyTs1n9/cgit-repo-skill --skill cgit-repo-skill` from the original project and select the original host and scope. For a manual copy, back up local edits and update the entire `skills/cgit-repo-skill/` directory, including scripts and bilingual templates. Start a new conversation to use the updated version.
+
+## Maintenance and license
+
+With Git, Bash, Node/npm, Pi, and Claude Code installed, maintainers can run `bash tests/release.sh` to check baseline collection, report protection, host discovery, plugin manifests, and packaged resources.
+
+[MIT license](LICENSE)

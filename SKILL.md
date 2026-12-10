@@ -1,0 +1,77 @@
+---
+name: check-git-repo
+description: Inspect and take over an existing Git repository safely. Use when onboarding to an unfamiliar codebase, collecting repository baselines, summarizing project structure, analyzing architecture, preparing handover documentation, or making later changes under repository-safety constraints.
+---
+
+# Check Git Repo
+
+Use this skill to inspect an existing repository before making changes, establish a verified project baseline, and maintain safe development practices during later work.
+
+## Core principles
+
+- Verify repository facts from actual files and Git state; do not guess.
+- Distinguish clearly between verified facts, inferences, and unknowns.
+- Protect existing user changes and avoid destructive Git operations.
+- Do not read, expose, or copy secrets, credentials, private keys, or real `.env` values.
+- Do not install dependencies, start services, run migrations, or access external systems unless the user explicitly authorizes it and the action is safe.
+- Prefer the smallest necessary change and follow the repository's existing conventions.
+- Never claim a build, test, lint, type-check, CI, or review result that was not actually verified.
+
+## Entry gate
+
+This skill is intended to be triggered through `/cgit`.
+
+Before reading the target repository or either workflow template, run the bundled read-only gate **once from the user's current working directory**:
+
+```bash
+bash "<absolute skill directory>/scripts/repo-root.sh"
+```
+
+Substitute the installed directory containing this SKILL.md; do not change directory to the skill. On success, keep stdout as `root`. Scope every Git query to that root (e.g. `git -C "$root" status`) and resolve repository files and reports there, including `"$root/tree.md"`, even when invoked from a subdirectory.
+
+On failure, stop before Step1 without reading templates, scanning for another project or writing any file. If Git reports no repository/worktree, ask the user to enter a Git worktree and retry. For missing Git, permission errors, or other failures, say that the root could not be verified and report the reason rather than claiming this is not a repository.
+
+## Workflow
+
+The detailed repository onboarding workflow is available in two language variants in this skill directory:
+
+- `prompts/check-git-repo-zh.md`: Chinese prompt template
+- `prompts/check-git-repo-en.md`: English prompt template
+
+After the entry gate succeeds:
+
+1. For `/cgit`, accept one optional language argument: `zh` or `en`. If absent, use the user's conversation language (ignore the command template's own language); default to Chinese if unclear. For any other argument, print `Usage: /cgit [zh|en]` and stop. Read only the selected template, resolving its path relative to this SKILL.md, never relative to the target repository.
+2. `/cgit`, `/cgit zh`, and `/cgit en` run **Step1 only**. Collect the baseline, report the status of `tree.md`, then stop. Do not create `project_summary.md` or `repo_handover.md` on these invocations. The remaining steps are for subsequent user requests.
+3. Continue to **Step2** to generate `project_summary.md` when requested or when the onboarding workflow requires it.
+4. Use the appropriate **Step3** path based on repository size:
+   - small repository: overall project understanding;
+   - large repository: macro architecture first, then targeted module analysis.
+5. Use **Step4** to generate `repo_handover.md` after enough evidence has been collected.
+6. Apply **Step5** as long-term safety and change constraints for subsequent development work.
+
+Do not automatically run every step if the user's request only requires one stage.
+
+## Supporting directories
+
+- `references/`: supporting guidance, checklists, conventions, or reusable reference material.
+- `scripts/`: optional helper scripts for deterministic repository inspection tasks.
+- `assets/`: templates or static assets used by this skill.
+
+Keep scripts conservative and read-only by default. Any script that can modify repository state must document that behavior explicitly.
+
+## Expected behavior
+
+Before modifying repository files:
+
+- inspect Git status;
+- identify relevant files and existing user changes;
+- understand the requested scope;
+- state important risks when applicable.
+
+After modifying files:
+
+- inspect the diff;
+- run relevant safe verification commands when possible;
+- report what was changed, what was verified, and what remains unverified.
+
+For the full staged prompts and output formats, follow the selected template.

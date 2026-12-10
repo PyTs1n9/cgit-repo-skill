@@ -8,7 +8,11 @@
 
 ## 安装
 
-### 1. 获取 Skill
+把这句话发给你的 agent：
+
+> 帮我安装 https://github.com/PyTs1n9/cgit-repo-skill 里的 `cgit-repo-skill`。
+
+### 按智能体手动安装
 
 准备 Git、Bash（Windows 可用 Git Bash）和 Node.js，然后展开你的智能体。**每个宿主只选一种安装方式**：原生插件由宿主管理；`npx skills` 则把可编辑的 Skill 安装到项目目录。两种方式用的是同一份 Skill。
 

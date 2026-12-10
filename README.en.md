@@ -8,7 +8,11 @@ Before changing an unfamiliar repository, find out where the code lives, which e
 
 ## Installation
 
-### 1. Get the skill
+Send this to your agent:
+
+> Please install the `cgit-repo-skill` skill from https://github.com/PyTs1n9/cgit-repo-skill for me.
+
+### Manual installation by agent
 
 You'll need Git, Bash (Git Bash on Windows), and Node.js. **Pick one method per host.** The native plugin is managed by your agent; `npx skills` installs editable skill files in your project. Both deliver the same skill.
 

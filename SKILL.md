@@ -31,6 +31,10 @@ Substitute the installed directory containing this SKILL.md; do not change direc
 
 On failure, stop before Step1 without reading templates, scanning for another project or writing any file. If Git reports no repository/worktree, ask the user to enter a Git worktree and retry. For missing Git, permission errors, or other failures, say that the root could not be verified and report the reason rather than claiming this is not a repository.
 
+## Step1 report writer
+
+To publish Step1's reviewed directory listing, pass its complete literal UTF-8 text on stdin to `node "<absolute skill directory>/scripts/create-tree.mjs" "<verified root>"`. Use the absolute root from the gate, not the current subdirectory. Do not evaluate listing text as shell code. The helper exclusively creates `tree.md` or reports that an existing entry was preserved. Never open an existing tree.md to follow a link, delete it, truncate it, or use another writer as a fallback. Report the helper's actual result (including errors).
+
 ## Workflow
 
 The detailed repository onboarding workflow is available in two language variants in this skill directory:

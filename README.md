@@ -1,6 +1,6 @@
 # check-git-repo
 
-用 `/cgit` 在本地 Git 工作树采集开发基线。需要 Pi、Git 和 Bash（Windows 可用 Git Bash）。
+用 `/cgit` 在本地 Git 工作树采集开发基线。需要 Pi、Git、Node.js 和 Bash（Windows 可用 Git Bash）。
 
 ## 安装与使用
 
@@ -24,4 +24,4 @@ pi install ./cgit-repo-skill
 
 `prompts/cgit.md` 是唯一注册的提示词命令，负责转交请求。`SKILL.md` 定义入口、语言和阶段规则；`scripts/repo-root.sh` 执行只读 Git 检查。`prompts/check-git-repo-{zh,en}.md` 是按需读取的流程文档，不注册为命令。修改阶段要求时同步更新两份模板。
 
-在本包目录运行 `bash tests/acceptance.sh`。它在临时目录验证根目录、子目录和非 Git 目录，并用占位报告验证 Step1 输出路径；不调用模型或操作真实项目。
+运行 `bash tests/acceptance.sh` 验证入口、报告落点及已有文件/符号链接保护（Windows 测试需要能创建原生符号链接）。运行 `bash tests/pi-discovery.sh` 在隔离配置下检查 Pi 实际加载的命令。两项测试均不调用模型，不代表完整 Step1 分析已经执行。报告通过同文件系统硬链接发布；不支持硬链接时会报错，不降级为覆盖写入。

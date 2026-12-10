@@ -39,3 +39,11 @@ done
 if simulate_step1 "$outside"; then exit 1; fi
 test -z "$(ls -A "$outside")"
 printf 'PASS: outside worktree -> stop, no files\n'
+for var in GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR GIT_INDEX_FILE; do
+  if (cd "$outside" && env "$var=$repo" bash "$gate") > "$tmp/root"; then exit 1; fi
+  test ! -s "$tmp/root"
+done
+if (export GIT_DIR="$repo/.git" GIT_WORK_TREE="$repo"; simulate_step1 "$outside"); then exit 1; fi
+test ! -e "$repo/tree.md"
+test -z "$(ls -A "$outside")"
+printf 'PASS: explicit Git overrides rejected before selecting a project\n'

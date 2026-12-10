@@ -35,11 +35,7 @@ Collect Git status, project structure, development conventions, build informatio
    - Read README, CONTRIBUTING, CODE_OF_CONDUCT, development guides, PR templates, and CI configuration when present
    - Do not assume a file is meaningful merely because its filename exists; rely on its actual content
 
-3. Generate tree.md in the repository root:
-   - Show directory and file structure, retaining hidden configuration files that are useful for understanding the project
-   - Exclude .git, dependency caches, virtual environments, build artifacts, and common generated directories such as node_modules, .venv, venv, target, dist, build, output, and coverage
-   - Adjust exclusions based on the actual repository and do not accidentally exclude source, examples, migrations, or tests
-   - Large directories or directories containing excessive files may be collapsed; document the collapsing rule
+3. Describe the structure and report status using files and treeStatus from the collector; do not rebuild tree.md by hand.
 
 4. Evaluate build and test setup:
    - Identify recommended build, test, lint, and type-check commands from project documentation, configuration files, and CI

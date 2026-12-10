@@ -16,7 +16,7 @@
 
 ### 按智能体手动安装
 
-准备 Git、Bash（Windows 可用 Git Bash）和 Node.js，然后展开你的智能体。**每个宿主只选一种安装方式**：原生插件由宿主管理；`npx skills` 则把可编辑的 Skill 安装到项目目录。两种方式用的是同一份 Skill。
+准备 Git、Bash（Windows 必须使用 Git for Windows 的 Git Bash，不走 WSL）和 Node.js，然后展开你的智能体。**每个宿主只选一种安装方式**：原生插件由宿主管理；`npx skills` 则把可编辑的 Skill 安装到项目目录。两种方式用的是同一份 Skill。
 
 <details>
 <summary><strong>Claude Code</strong></summary>
@@ -95,6 +95,16 @@ npx skills@latest add PyTs1n9/cgit-repo-skill
 在目标项目运行，按提示选择宿主，或追加 `-a codex` 等参数。已用 `npx` 安装且能正常使用的用户不需要改装插件。
 
 </details>
+
+## 更新 Skill
+
+把这条指令发给已安装 Skill 的智能体：
+
+```text
+请从 https://github.com/PyTs1n9/cgit-repo-skill 更新已安装的 cgit-repo-skill。沿用现有安装方式和位置，不要另装一份；如发现本地修改，先询问我。更新后告诉我实际更新的路径。
+```
+
+如果是用 `npx skills` 安装的，也可以在原安装项目目录运行 `npx skills@latest add PyTs1n9/cgit-repo-skill --skill cgit-repo-skill`，选择与原来相同的宿主和安装范围。若是手动复制到 Codex 的，先备份本地修改，再用新版 `skills/cgit-repo-skill/` 更新原目录；不要只复制 `SKILL.md` 而遗漏配套脚本。更新后打开新会话再调用 Skill。
 
 ## 运行
 

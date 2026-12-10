@@ -24,6 +24,16 @@ Invoke `cgit-repo-skill` through the host's skill selector or by explicitly requ
 
 Before reading the target repository or either workflow template, run the bundled read-only gate **once from the user's current working directory**:
 
+**On Windows, use Git for Windows' Bash explicitly.** Invoke `bin/bash.exe` by absolute path from the trusted Git for Windows installation (adjust the example for a custom install). Do not resolve bare `bash` via PATH or fall back to WSL. For example, in PowerShell:
+
+```powershell
+& 'C:/Program Files/Git/bin/bash.exe' '<absolute skill directory>/scripts/repo-root.sh'
+```
+
+Pass the installed script's absolute Windows path (e.g. `D:/...`). If Git Bash is unavailable or its location is unknown, stop before reading the repository and ask for the installation path or installation of Git for Windows.
+
+**On macOS or Linux**, use the system Bash:
+
 ```bash
 bash "<absolute skill directory>/scripts/repo-root.sh"
 ```

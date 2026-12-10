@@ -16,7 +16,7 @@ Please install the cgit-repo-skill skill from https://github.com/PyTs1n9/cgit-re
 
 ### Manual installation by agent
 
-You'll need Git, Bash (Git Bash on Windows), and Node.js. **Pick one method per host.** The native plugin is managed by your agent; `npx skills` installs editable skill files in your project. Both deliver the same skill.
+You'll need Git, Bash (on Windows, Git Bash from Git for Windows is required; WSL is not used), and Node.js. **Pick one method per host.** The native plugin is managed by your agent; `npx skills` installs editable skill files in your project. Both deliver the same skill.
 
 <details>
 <summary><strong>Claude Code</strong></summary>
